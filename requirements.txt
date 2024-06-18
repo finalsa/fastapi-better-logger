@@ -7,5 +7,5 @@ s3transfer==0.8.2
 six==1.16.0
 toml==0.10.2
 typing_extensions==4.9.0
-urllib3==1.26.18
+urllib3==1.26.19
 watchtower==3.0.1
