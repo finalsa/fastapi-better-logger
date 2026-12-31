@@ -46,10 +46,6 @@ minimal_requirements = [
     "watchtower>=3.0.0",
 ]
 
-extra_requirements = [
-    "orjson>=1.3.1",
-]
-
 setup(
     name=PACKAGE,
     version=get_version(PACKAGE),
@@ -71,7 +67,7 @@ setup(
     python_requires=">=3.7",
     data_files=[("", ["LICENSE.md"])],
     install_requires=minimal_requirements,
-    extras_require={"standard": extra_requirements},
+    extras_require={"standard": []},
     classifiers=[
         "Intended Audience :: Developers",
         "License :: OSI Approved :: BSD License",

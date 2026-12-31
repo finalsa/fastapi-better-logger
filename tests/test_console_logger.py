@@ -10,8 +10,6 @@ from fastapi_better_logger import (
     DEFAULT_CONFIG
 )
 
-logging.config.dictConfig(DEFAULT_CONFIG)
-
 
 def log_from_logger(args=None):
     if args is None:
@@ -36,6 +34,7 @@ def log_from_logger_na():
 
 
 def test_logger_console():
+    logging.config.dictConfig(DEFAULT_CONFIG)
     log_from_logger_na()
 
     log_from_logger_na()

@@ -1,3 +1,4 @@
+from copy import deepcopy
 import logging
 import logging.config
 import sys
@@ -5,15 +6,9 @@ import os
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../')))
 
-from unittest import TestCase
-
 from fastapi_better_logger import (
     AWS_DEFAULT_CONFIG, DEFAULT_CONFIG
 )
-
-AWS_DEFAULT_CONFIG["handlers"] = DEFAULT_CONFIG["handlers"]
-
-logging.config.dictConfig(AWS_DEFAULT_CONFIG)
 
 
 def log_from_logger(args=None):
@@ -40,6 +35,9 @@ def log_from_logger_na():
 
 
 def test_logger_creation():
+    config = deepcopy(AWS_DEFAULT_CONFIG)
+    config["handlers"] = deepcopy(DEFAULT_CONFIG["handlers"])
+    logging.config.dictConfig(config)
     log_from_logger_na()
     log_from_logger_na()
     log_from_logger(
